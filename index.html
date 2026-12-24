@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Carrete, cámara de película</title>
+<meta name="claude:search" content="Cámara y cuarto oscuro de película para iPhone, en español. Se elige un rollo entre 79 películas, se dispara o se importan fotos, se revelan y se guardan las copias. Estante blanco con carretes, visor negro y cuarto oscuro rojo. Simulador de película analógica, filtros de film, app de fotos.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carrete">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-v="estante">
+<main>
+  <section id="estante">
+    <div class="portada">
+      <canvas id="portada" width="1080" height="720" role="img" aria-label="Foto revelada con la película elegida"></canvas>
+      <label class="pill" for="probar">Probar con mi foto</label>
+      <input id="probar" class="oculto" type="file" accept="image/*">
+      <button id="comparar" class="pill der" type="button">Original</button>
+    </div>
+    <div class="ficha">
+      <div class="nombre"><h1 id="fNombre"></h1><button id="fav" type="button" aria-label="Favorita" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.200 9.700l6.100-.9z"/></svg></button></div>
+      <p id="fDatos"></p>
+      <div class="acciones"><button id="cargar" class="btn" type="button">Cargar este rollo</button><label class="btn claro" for="directo">Revelar fotos del iPhone</label><input id="directo" class="oculto" type="file" accept="image/*" multiple></div>
+    </div>
+    <div id="repisas" class="scroll" role="tablist" aria-label="Repisas"></div>
+    <div class="marco"><button id="antes" type="button" aria-label="Película anterior">‹</button><div id="riel" tabindex="0" aria-label="Películas"></div><button id="despues" type="button" aria-label="Película siguiente">›</button></div>
+  </section>
+
+  <section id="camara" hidden>
+    <div id="visor"><canvas id="vivo" width="960" height="720"></canvas><div id="aviso"></div><div id="flash"></div>
+      <div id="lentes"></div></div>
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="barra" width="1200" height="150" role="img" aria-label="Información de la exposición"></canvas>
+    <div class="ev"><label for="evCam">Exposición</label><input id="evCam" type="range" min="-3" max="3" step="0.33" value="0"><output id="evCamO">0</output></div>
+    <div class="mandos">
+      <div class="lado"><label class="mini" for="nativa">Cámara del iPhone</label><input id="nativa" class="oculto" type="file" accept="image/*" capture="environment"><label class="mini" for="fototeca">Fototeca</label><input id="fototeca" class="oculto" type="file" accept="image/*" multiple></div>
+      <button id="disparo" type="button" aria-label="Disparar"></button>
+      <div class="lado"><button id="girar" class="mini" type="button">Girar cámara</button><button id="fin" class="mini" type="button">Terminar rollo</button></div>
+    </div>
+  </section>
+
+  <section id="cuarto" hidden><h1>Cuarto oscuro</h1><div id="rollos"></div></section>
+  <section id="rollo" hidden></section>
+
+  <section id="ajustes" hidden>
+    <h1>Ajustes</h1>
+    <fieldset><legend>Modo de película</legend><p>En básico, la última foto termina el rollo. En realista hay que rebobinarlo antes de revelar.</p><div class="seg" id="sModo"></div></fieldset>
+    <fieldset><legend>Exposiciones por rollo</legend><div class="seg" id="sExp"></div></fieldset>
+    <fieldset><legend>Visor</legend><div class="seg" id="sVisor"></div></fieldset>
+    <fieldset><legend>Tamaño de las copias</legend><p>Lado largo de la imagen que guardas. Ninguna supera el tamaño de la foto original.</p><div class="seg" id="sTam"></div></fieldset>
+    <fieldset><legend>Fecha impresa</legend><div class="seg" id="sFecha"></div></fieldset>
+    <fieldset><legend>Exposición del laboratorio</legend><p>En automática se ajusta la luz de cada foto, como en M-Film. Las diapositivas nunca se corrigen.</p><div class="seg" id="sLab"></div></fieldset>
+    <details><summary>Créditos y licencias</summary>
+      <p>Carrete es una adaptación no oficial de <a href="https://github.com/HNGSeries/mfilm-canon-film-simulation">M-Film 0.3.0</a>, de HNGSeries (GPL-2.0). El código de esta app también es GPL-2.0. La foto de muestra es de M-Film.</p>
+      <p>Las tablas de color de 53 películas vienen de <a href="https://patdavid.net">Pat David</a>, y las de 20 derivan de <a href="https://github.com/andreavolpato/spektrafilm">spektrafilm</a>, de Andrea Volpato. El proyecto M-Film las modificó y aquí se convirtieron a PNG sin cambiar sus valores. Ambas tienen licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Las 6 restantes son de M-Film. Tipografía Archivo, licencia OFL 1.1.</p>
+      <p>Las simulaciones imitan el estilo de cada película; ninguna está medida contra la película real. Los nombres son marcas de sus dueños y solo indican qué película se imita. No hay relación con Kodak, Fujifilm, Ilford, Canon ni otras marcas.</p></details>
+    <p id="espacio"></p>
+  </section>
+</main>
+<nav aria-label="Secciones">
+  <button data-ir="estante" type="button"><svg viewBox="0 0 24 24"><path d="M9 3h6v2h2v2H7V5h2zM8 8h8v11H8zM7 20h10v1H7z"/></svg>Estante</button>
+  <button data-ir="camara" type="button"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 5l1.500-2h5L16 5h5v15H3V5zm4 3.500a4 4 0 100 8 4 4 0 000-8z"/></svg>Cámara</button>
+  <button data-ir="cuarto" type="button"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 4h18v16H3zm3 3v2h2V7zm5 0v2h2V7zm5 0v2h2V7zM6 11v5h12v-5zm0 6v1.500h2V17zm5 0v1.500h2V17zm5 0v1.500h2V17z"/></svg>Cuarto oscuro</button>
+  <button data-ir="ajustes" type="button"><svg viewBox="0 0 24 24"><path d="M3 6h8V4h3v2h7v2h-7v2h-3V8H3zM3 16h3v-2h3v2h12v2H9v2H6v-2H3z"/></svg>Ajustes</button>
+</nav>
+
+<div id="copia" hidden role="dialog" aria-label="Copia">
+  <header><button id="cCerrar" type="button">Listo</button><span id="cTitulo"></span><button id="cGuardar" type="button">Guardar</button></header>
+  <div id="cMarco"><canvas id="cLienzo" width="1200" height="800"></canvas></div>
+  <div class="cBarra"><button id="cAnt" type="button" aria-label="Foto anterior">‹</button><button id="cOrig" type="button">Mantén para ver el original</button><button id="cZoom" type="button">Acercar</button><button id="cSig" type="button" aria-label="Foto siguiente">›</button></div>
+  <div id="cTira" class="scroll" aria-label="Cambiar película"></div>
+  <div id="cAjustes"></div>
+</div>
+
+<dialog id="hoja"></dialog>
+<div id="nota" role="status"></div>
+<script src="films.js"></script>
+<script src="motor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
